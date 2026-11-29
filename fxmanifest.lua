@@ -6,7 +6,7 @@ use_experimental_fxv2_oal 'yes'
 name 'tr_minigames'
 author 'TR Scripts'
 description 'Physical minigames with custom 3D props'
-version '1.2.1'
+version '1.2.2'
 
 shared_scripts {
     '@tr_core/init.lua',
