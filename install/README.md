@@ -42,6 +42,15 @@ Using the Lishi pick or the siphon hose from the inventory starts lockpicking or
 With qb-inventory the items aren't "usable" from the inventory: players start the minigames with
 **G** (or `/hotwire`, `/lockpick`), `/siphon`, or the "Pick the lock" and "Siphon fuel" target options.
 
+### qs-inventory (Quasar)
+
+1. Paste the entries from [`qs-inventory/items.lua`](qs-inventory/items.lua) into
+   `qs-inventory/shared/items.lua` on ESX and Qbox, or `qb-core/shared/items.lua` on QBCore.
+2. Copy `images/*.png` to `qs-inventory/web/dist/images/`.
+3. Restart the server.
+
+Needs tr_core 1.8.1 or newer.
+
 ## 3. Optional
 
 - A vehicle keys script (qbx/qb vehiclekeys, wasabi_carlock, MrNewbVehicleKeys, Renewed-Vehiclekeys)

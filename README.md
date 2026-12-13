@@ -17,7 +17,7 @@ The server decides every step of all three, so a modified client can't skip the 
 
 - [tr_core](https://github.com/TR-Scripts67/tr_core) 1.3.0 or newer. 
 - OneSync.
-- ESX, QBCore or Qbox, with ox_inventory or qb-inventory. ox_target or qb-target is optional (it adds
+- ESX, QBCore or Qbox, with ox_inventory, qb-inventory or qs-inventory. ox_target or qb-target is optional (it adds
   "Pick the lock" on door handles and "Siphon fuel" on cars). tr_core finds what the server runs by itself.
 - For siphoning, a fuel script tr_core supports (ox_fuel, lc_fuel, cdn-fuel, ps-fuel, LegacyFuel), or
   none: then each car's fuel is kept in its `fuel` state bag (full until someone siphons it).
@@ -32,7 +32,7 @@ The server decides every step of all three, so a modified client can't skip the 
    ```
 
 2. Add the three items (`wire_strippers`, `lishi_pick`, `siphon_hose`) and their icons: [install/README.md](install/README.md)
-   has the entries for ox_inventory and qb-inventory.
+   has the entries for ox_inventory, qb-inventory and qs-inventory.
 3. Settings are in `config.lua` (sound volume, how far the props and sounds carry) and in each
    minigame's `minigames/<name>/config.lua`, where it can also be turned off (`enabled = false`).
    Text is in `locales/en.json`.

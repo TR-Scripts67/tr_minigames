@@ -5,8 +5,8 @@ if not cfg.enabled then return end
 
 local busy = false
 
-local function notify(key, kind)
-    TR.notify.send({ description = t(key), type = kind or 'error' })
+local function notify(key, kind, vars)
+    TR.notify.send({ description = t(key, vars), type = kind or 'error' })
 end
 
 -- The alarm natives need control of the car.
@@ -46,11 +46,11 @@ local function pick(vehicle, door)
 
     busy = true
     TR.ui.textui.hide('tr_minigames:lockpick')
-    local ok, data = TR.callback.await('tr_minigames:lockpick:start', VehToNet(vehicle), door, GetVehicleClass(vehicle))
+    local ok, data, wait = TR.callback.await('tr_minigames:lockpick:start', VehToNet(vehicle), door, GetVehicleClass(vehicle))
 
     if not ok then
         busy = false
-        return notify(data or 'try_again')
+        return notify(data or 'try_again', nil, wait and { time = ('%d:%02d'):format(wait // 60, wait % 60) })
     end
 
     local result, extra = Lockpick.run(vehicle, door, data)

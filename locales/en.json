@@ -71,7 +71,7 @@
         "wrong_vehicle": "You can't pick this vehicle's lock.",
         "too_far": "You're too far from the door.",
         "occupied": "Someone is in the driver's seat.",
-        "jammed": "A broken pick tip is stuck in this lock.",
+        "jammed": "A broken pick tip is stuck in this lock. Try again in {time}.",
         "not_locked": "The door isn't locked.",
         "has_keys": "You have the keys to this vehicle.",
         "no_item": "You need a Lishi pick.",

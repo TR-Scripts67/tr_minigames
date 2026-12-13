@@ -6,7 +6,7 @@ if not cfg.enabled then return end
 
 Mirror.allowProps('tr_sf_')
 
-local QB_FULL_CAN = 4500 -- GTA's petrol can ammo when full (qb-inventory keeps it in info.ammo)
+local QB_FULL_CAN = 4500 -- GTA's petrol can ammo when full (qb-inventory and qs-inventory keep it in info.ammo)
 local SPILL_REACH = 6.0  -- metres
 local PUDDLE_RANGE = 80.0
 
@@ -18,7 +18,8 @@ local function tankLitres(class)
     return cfg.classTank[class] or cfg.tankLitres
 end
 
-local qbCans = TR.system('inventory') == 'qb_inventory'
+local inventory = TR.system('inventory')
+local qbCans = inventory == 'qb_inventory' or inventory == 'qs_inventory'
 
 -- ox_inventory gives a new can durability 100 (full); a qb can without ammo is empty.
 local function canFuel(metadata)
@@ -31,6 +32,8 @@ local function withFuel(metadata, percent)
     for key, value in pairs(metadata) do copy[key] = value end
     if qbCans then
         copy.ammo = math.floor(percent / 100 * QB_FULL_CAN + 0.5)
+        -- A Quasar can's condition follows its fuel, and at 0 it can't be used.
+        if inventory == 'qs_inventory' then copy.quality = math.floor(percent * 10 + 0.5) / 10 end
     else
         copy.durability = math.floor(percent * 10 + 0.5) / 10
         copy.ammo = copy.durability

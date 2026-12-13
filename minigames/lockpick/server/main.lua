@@ -163,7 +163,7 @@ TR.callback.register('tr_minigames:lockpick:start', function(src, netId, door, c
     if GetPedInVehicleSeat(vehicle, -1) ~= 0 then return false, 'occupied' end
 
     local jam = Entity(vehicle).state.tr_lock_jam
-    if type(jam) == 'number' and jam > os.time() then return false, 'jammed' end
+    if type(jam) == 'number' and jam > os.time() then return false, 'jammed', jam - os.time() end
 
     local locked = isLocked(vehicle)
     if not (cfg.devMode and TR.player.isAdmin(src)) then
