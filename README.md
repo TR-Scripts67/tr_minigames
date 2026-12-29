@@ -5,7 +5,8 @@ skill-check circles. Players nearby see the props and particles and hear the sou
 
 - **Hotwiring**: unscrew the steering column's cover, find the wires with a test light, strip them,
   twist battery and ignition together and crank the starter. On a motorcycle: pull the handlebar's switch
-  block apart, cut and strip the wires inside, twist them and press the start button.
+  block apart, cut and strip the wires inside, twist them and press the start button. Boats work like
+  cars, jet skis like motorcycles.
 - **Lockpicking**: pick a car door's wafer lock with a Lishi-style pick, one wafer at a time, by feel.
   Motorcycles have the same lock in an ignition on the top yoke.
 - **Siphoning**: set a jerry can down, open the car's filler, put the hoses in, blow the fuel up the
@@ -92,7 +93,14 @@ right switch block:
 The same rules, strikes and settings apply (`minBikeTime` is the shortest time a bike can take).
 Every stock motorcycle has a measured fit in `minigames/hotwire/bikes.lua`; on a bike,
 `/hotwire_rig` and `/hotwire_cam` (dev mode) print lines for `bikeFits`, which win over it.
-Bicycles, `excludeModels` (the Oppressors by default) and other vehicle types can't be hotwired.
+Bicycles, `excludeModels` (the Oppressors by default), helicopters, planes and submarines can't be hotwired.
+
+### On a boat
+
+The same as in a car, at the wheel. Every stock boat has a measured fit in `minigames/hotwire/boats.lua`;
+`/hotwire_rig` (dev mode) prints a line for `vehicleFits`, which wins over it. Addon boats use
+`classFits[14]`, and one without a `steeringwheel` bone can't be hotwired. A jet ski is hotwired in its
+right switch block, as a motorcycle is. `vehicleTypes.boat = false` turns both off.
 
 ## Lockpicking
 

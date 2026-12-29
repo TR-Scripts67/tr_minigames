@@ -6,16 +6,21 @@ local cfg = Config.hotwire
 local excluded = {}
 for _, name in ipairs(cfg.excludeModels) do excluded[joaat(name)] = true end
 
--- Not by class 8 alone: police bikes are class 18. Bicycles (13) have no ignition.
+function Hotwire.isJetSki(vehicle)
+    return not not IsThisModelAJetski(GetEntityModel(vehicle)) -- the server wants a boolean, not the native's 1
+end
+
+-- Not by class 8 alone: police bikes are class 18. Bicycles (13) have no ignition. A jet ski has the same bars.
 function Hotwire.isBike(vehicle)
-    return IsThisModelABike(GetEntityModel(vehicle)) and GetVehicleClass(vehicle) ~= 13
+    return Hotwire.isJetSki(vehicle) or IsThisModelABike(GetEntityModel(vehicle)) and GetVehicleClass(vehicle) ~= 13
 end
 
 ---Whether to offer a hotwire at all; the server decides the rest.
 function Hotwire.canTry(vehicle)
-    local model = GetEntityModel(vehicle)
-    if excluded[model] or GetVehicleClass(vehicle) == 13 then return false end
-    return not IsThisModelABike(model) or cfg.vehicleTypes.bike == true
+    local kind = GetVehicleType(vehicle)
+    if not cfg.vehicleTypes[kind] or excluded[GetEntityModel(vehicle)] or GetVehicleClass(vehicle) == 13 then return false end
+    -- A boat steered by a tiller has no column to open.
+    return kind ~= 'boat' or Hotwire.isJetSki(vehicle) or GetEntityBoneIndexByName(vehicle, 'steeringwheel') ~= -1
 end
 
 local function fromBones(vehicle)

@@ -282,8 +282,8 @@ Siphon.rig = {
         grip = vec3(-0.0532, 0.0000, 0.4536), -- middle of the handle bar
         neckPath = { vec3(0.1190, 0.0000, 0.4410), vec3(0.1190, 0.0000, 0.0420) }, -- down the open neck to near the bottom
         cap = { seat = vec3(0.1190, 0.0000, 0.4088), travel = 0.0140, turns = 1.25,
-            eye = vec3(-0.0322, 0.0000, 0.0098), radius = 0.0346, height = 0.0350,
-            off = vec3(-0.0056, -0.0602, 0.4249), offRot = { x = vec3(0.8192, 0.5736, -0.0000), y = vec3(0.5736, -0.8192, 0.0000), z = vec3(0.0000, -0.0000, -1.0000) } },
+            eye = vec3(-0.0367, 0.0000, 0.0076), radius = 0.0346, height = 0.0350,
+            off = vec3(-0.0056, -0.0602, 0.4249), offRot = { x = vec3(-0.4067, 0.9135, -0.0000), y = vec3(0.9135, 0.4067, -0.0000), z = vec3(0.0000, -0.0000, -1.0000) } },
         tether = { anchor = vec3(0.0574, 0.0000, 0.3969), length = 0.133 },
     },
     funnel = { -- funnel space: axis +Z, origin where its flange sits on the can's neck

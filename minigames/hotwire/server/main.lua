@@ -102,14 +102,15 @@ local function wireArg()
     return { type = 'integer', min = 1, max = WIRES }
 end
 
-TR.callback.register('tr_minigames:hotwire:start', function(src, netId, class)
+TR.callback.register('tr_minigames:hotwire:start', function(src, netId, class, jetSki)
     if sessions[src] and current(src) then return false, 'busy' end
 
     local vehicle = drivenVehicle(src, netId)
     if not vehicle then return false, 'not_driver' end
     local kind = GetVehicleType(vehicle)
     if not cfg.vehicleTypes[kind] or excluded[GetEntityModel(vehicle)] then return false, 'wrong_vehicle' end
-    local bike = kind == 'bike'
+    -- The server sees a jet ski as any boat; its three wires are hotwired as a bike's.
+    local bike = kind == 'bike' or (kind == 'boat' and jetSki == true)
 
     local state = Entity(vehicle).state
 
@@ -125,7 +126,7 @@ TR.callback.register('tr_minigames:hotwire:start', function(src, netId, class)
 
     if cfg.item and not TR.inventory.hasItem(src, cfg.item) then return false, 'no_item' end
 
-    if bike then
+    if kind == 'bike' then
         -- Checked against another player's game, which may take a moment, so the bike and rider are checked again.
         class = Vehicles.class(src, vehicle, class)
         if sessions[src] then return false, 'busy' end
@@ -173,7 +174,8 @@ TR.callback.register('tr_minigames:hotwire:start', function(src, netId, class)
         twisted = twisted, -- { battery wire, ignition wire }
     }
 end, {
-    schema = { { type = 'integer', min = 1 }, { type = 'integer', min = 0, max = 22 } },
+    schema = { { type = 'integer', min = 1 }, { type = 'integer', min = 0, max = 22 },
+        { type = 'boolean', optional = true } },
     rateLimit = { max = 2, window = 2000 },
 })
 

@@ -9,18 +9,26 @@ local function notify(key, kind)
     TR.notify.send({ description = t(key), type = kind or 'error' })
 end
 
+local function wording(vehicle)
+    if Hotwire.isJetSki(vehicle) then return 'prompt_hotwire_jetski' end
+    if Hotwire.isBike(vehicle) then return 'prompt_hotwire_bike' end
+    return GetVehicleType(vehicle) == 'boat' and 'prompt_hotwire_boat' or 'prompt_hotwire'
+end
+
 local function hotwire()
     if busy then return end
 
     local vehicle = TR.cache.vehicle
     if not vehicle then return end -- on foot the same key picks door locks
-    local bike = Hotwire.isBike(vehicle)
-    if TR.cache.seat ~= -1 then return notify(bike and 'not_rider' or 'not_driver') end
+    local bike, jetSki = Hotwire.isBike(vehicle), Hotwire.isJetSki(vehicle)
+    if TR.cache.seat ~= -1 then
+        return notify(jetSki and 'not_jetski_rider' or bike and 'not_rider' or 'not_driver')
+    end
     if not Hotwire.canTry(vehicle) or (bike and not Hotwire.bikeFit(vehicle)) then return notify('wrong_vehicle') end
 
     busy = true
     TR.ui.textui.hide('tr_minigames:hotwire')
-    local ok, data = TR.callback.await('tr_minigames:hotwire:start', VehToNet(vehicle), GetVehicleClass(vehicle))
+    local ok, data = TR.callback.await('tr_minigames:hotwire:start', VehToNet(vehicle), GetVehicleClass(vehicle), jetSki)
 
     if not ok then
         busy = false
@@ -56,7 +64,7 @@ CreateThread(function()
             and not TR.keys.hasKeys(vehicle) and Hotwire.canTry(vehicle) then
             TR.ui.textui.show(PROMPT, {
                 key = TR.ui.keyOf(cfg.command, cfg.key),
-                text = t(Hotwire.isBike(vehicle) and 'prompt_hotwire_bike' or 'prompt_hotwire'),
+                text = t(wording(vehicle)),
                 sub = cfg.item and t('prompt_item') or nil,
             })
         else

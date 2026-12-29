@@ -9,12 +9,12 @@ Config.hotwire = {
 
     devMode = false, -- admin tools; keep it off on a live server
 
-    vehicleTypes = { automobile = true, bike = true },
+    vehicleTypes = { automobile = true, bike = true, boat = true },
     excludeModels = { 'oppressor', 'oppressor2' },
     maxStrikes = 3,
     timeLimit = 240, -- seconds
     minTime = 10, -- seconds; faster is rejected as cheating
-    minBikeTime = 8, -- seconds, the same on a bike
+    minBikeTime = 8, -- seconds, the same on a bike or jet ski
     minRewireTime = 5, -- seconds, when the cover is already off
     minReconnectTime = 3, -- seconds, when the car was hotwired before
 
@@ -43,6 +43,7 @@ Config.hotwire = {
         [10] = { offset = vec3(0.0, 0.0, -0.13), pitch = -24.0 },
         [11] = { offset = vec3(0.0, 0.0, -0.13), pitch = -24.0 },
         [12] = { offset = vec3(0.0, 0.0, -0.13), pitch = -24.0 },
+        [14] = { offset = vec3(0.0, 0.03, -0.10), pitch = -18.0 },
         [17] = { offset = vec3(0.0, 0.0, -0.13), pitch = -24.0 },
         [20] = { offset = vec3(0.0, 0.0, -0.13), pitch = -24.0 },
     },

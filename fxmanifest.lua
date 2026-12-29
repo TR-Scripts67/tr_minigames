@@ -6,7 +6,7 @@ use_experimental_fxv2_oal 'yes'
 name 'tr_minigames'
 author 'TR Scripts'
 description 'Physical minigames with custom 3D props'
-version '1.2.3'
+version '1.3.0'
 
 shared_scripts {
     '@tr_core/init.lua',
@@ -43,6 +43,7 @@ client_scripts {
     'engine/client/devcars.lua',
 
     'minigames/hotwire/bikes.lua',
+    'minigames/hotwire/boats.lua',
     'minigames/hotwire/client/fit.lua',
     'minigames/hotwire/client/bike.lua',
     'minigames/hotwire/client/game.lua',

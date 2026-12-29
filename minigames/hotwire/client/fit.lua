@@ -9,6 +9,7 @@ end
 ---@return { offset: vector3, pitch: number } fit, string source
 function Hotwire.fit(model, class)
     if cfg.vehicleFits[model] then return cfg.vehicleFits[model], 'model' end
+    if Hotwire.boats[model] then return Hotwire.boats[model], 'measured' end
     if cfg.classFits[class] then return cfg.classFits[class], 'class' end
     return cfg.rig, 'default'
 end
